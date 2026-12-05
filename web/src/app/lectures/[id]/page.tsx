@@ -53,6 +53,19 @@ export default function LectureDetailPage() {
   const [copiedMd, setCopiedMd] = useState(false);
 
   useEffect(() => {
+    function onKeyDown(ev: KeyboardEvent) {
+      const tag = (ev.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (ev.key === "1") setTab("notes");
+      if (ev.key === "2") setTab("actions");
+      if (ev.key === "3") setTab("transcript");
+      if (ev.key === "4") setTab("study");
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
     if (isDemo) return;
     Promise.all([fetchLectureDetail(lectureId), fetchTranscript(lectureId)])
       .then(([detail, tr]) => {

@@ -171,8 +171,13 @@ export default function ScreenRecorder({ onRecordingReady }: ScreenRecorderProps
         </div>
 
         {recording && (
-          <span className="badge badge-err" style={{ fontFamily: "var(--font-mono)" }}>
-            <span className="rec-dot" />
+          <span className="badge badge-err" style={{ fontFamily: "var(--font-mono)", gap: 7 }}>
+            <span className="eq-bars" aria-hidden="true">
+              <span className="eq-bar" />
+              <span className="eq-bar" />
+              <span className="eq-bar" />
+              <span className="eq-bar" />
+            </span>
             {mm}:{ss}
           </span>
         )}

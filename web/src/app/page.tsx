@@ -48,6 +48,18 @@ export default function HomePage() {
   const [globalAnswer, setGlobalAnswer] = useState<QAAnswer | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    function onKeyDown(ev: KeyboardEvent) {
+      if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === "k") {
+        ev.preventDefault();
+        composerRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   async function load() {
     try {
@@ -183,6 +195,7 @@ export default function HomePage() {
           <div className="composer-beam" aria-hidden="true" />
           <form className="composer-box" onSubmit={handleGlobalAsk}>
             <textarea
+              ref={composerRef}
               rows={2}
               className="composer-input"
               placeholder="Tüm ders ve toplantı arşivine sor... (Örn: Hangi toplantıda RAM kararı alındı?)"
@@ -216,21 +229,24 @@ export default function HomePage() {
                 </button>
               </div>
 
-              <button
-                type="submit"
-                className="composer-submit"
-                disabled={globalAsking || !globalQuery.trim()}
-                aria-label="Sor"
-              >
-                {globalAsking ? (
-                  <span style={{ fontSize: 12 }}>…</span>
-                ) : (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="12" y1="19" x2="12" y2="5" />
-                    <polyline points="5 12 12 5 19 12" />
-                  </svg>
-                )}
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span className="kbd-hint">⌘K</span>
+                <button
+                  type="submit"
+                  className="composer-submit"
+                  disabled={globalAsking || !globalQuery.trim()}
+                  aria-label="Sor"
+                >
+                  {globalAsking ? (
+                    <span style={{ fontSize: 12 }}>…</span>
+                  ) : (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="12" y1="19" x2="12" y2="5" />
+                      <polyline points="5 12 12 5 19 12" />
+                    </svg>
+                  )}
+                </button>
+              </div>
             </div>
           </form>
         </div>
