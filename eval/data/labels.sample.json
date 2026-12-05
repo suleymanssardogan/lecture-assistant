@@ -1,0 +1,36 @@
+{
+  "dataset_name": "sample_eval_v1",
+  "lectures": [
+    {
+      "lecture_id": "demo",
+      "title": "Algoritmalar - Hafta 3",
+      "duration_sec": 2745,
+      "actions": [
+        {
+          "kind": "odev",
+          "text": "Lab 2 BFS ile en kısa yol bulma ödevi teslim edilecek",
+          "start_sec": 2180,
+          "end_sec": 2200
+        },
+        {
+          "kind": "sinav",
+          "text": "Ara sınavda ilk 4 ünite sorulacak",
+          "start_sec": 2410,
+          "end_sec": 2430
+        }
+      ],
+      "qa_pairs": [
+        {
+          "question": "Ara sınavda hangi üniteler sorulacak?",
+          "answerable": true,
+          "expected_start_sec": 2410,
+          "expected_end_sec": 2435
+        },
+        {
+          "question": "Final sınavı hangi sınıfta yapılacak?",
+          "answerable": false
+        }
+      ]
+    }
+  ]
+}
