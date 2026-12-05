@@ -417,10 +417,10 @@ def get_lecture_media(lecture_id: str, db: Session = Depends(get_db)):
     lecture = db.get(Lecture, lecture_id)
     if lecture is None:
         raise HTTPException(status_code=404, detail="Lecture not found")
-    path = Path(lecture.file_path)
-    if not path.exists():
+    path = Path(lecture.file_path) if lecture.file_path else None
+    if not path or not path.is_file():
         audio = Path(lecture.audio_path) if lecture.audio_path else None
-        if audio and audio.exists():
+        if audio and audio.is_file():
             return FileResponse(audio)
         raise HTTPException(status_code=404, detail="Media file not found")
     return FileResponse(path)

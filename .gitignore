@@ -13,6 +13,8 @@ venv/
 
 # Data & Uploads
 /data/
+backend/data/
+*.db
 /uploads/
 eval/data/*.mp3
 eval/data/*.mp4

@@ -81,7 +81,7 @@ export default function ScreenRecorder({ onRecordingReady }: ScreenRecorderProps
 
       if (audioTracks.length === 0) {
         cleanupMedia();
-        setError("Ses kaynağı bulunamadı. Sekme paylaşırken 'Sekme sesini paylaş' kutucuğunu işaretleyin.");
+        setError("Ses kaynağı bulunamadı. Sekme paylaşırken 'Sekme sesini paylaş' seçeneğini işaretleyin.");
         return;
       }
 
@@ -156,81 +156,75 @@ export default function ScreenRecorder({ onRecordingReady }: ScreenRecorderProps
   const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
   const ss = String(elapsedSec % 60).padStart(2, "0");
 
-  if (!supported) {
-    return (
-      <div style={{ fontSize: "0.84rem", color: "var(--muted)" }}>
-        Bu tarayıcı canlı sekme/ses kaydını desteklemiyor.
-      </div>
-    );
-  }
+  if (!supported) return null;
 
   return (
-    <div
-      style={{
-        padding: 14,
-        background: "var(--bg)",
-        border: "1px solid var(--border)",
-        borderRadius: 10,
-        display: "grid",
-        gap: 10,
-      }}
-    >
+    <div className="stage" style={{ display: "grid", gap: 12 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 8 }}>
-        <strong style={{ fontSize: "0.92rem" }}>Canlı Toplantı / Ders Kaydı</strong>
+        <div>
+          <div style={{ fontWeight: 500, fontSize: 13.5, color: "var(--text)" }}>
+            Canlı Toplantı / Ders Kaydı
+          </div>
+          <div style={{ fontSize: 12, color: "var(--text-subtle)" }}>
+            Zoom, Meet veya Teams sekmesinden doğrudan kaydet
+          </div>
+        </div>
+
         {recording && (
-          <span className="badge status-failed">
-            ● Kaydediliyor {mm}:{ss}
+          <span className="badge badge-err" style={{ fontFamily: "var(--font-mono)" }}>
+            <span className="rec-dot" />
+            {mm}:{ss}
           </span>
         )}
       </div>
 
-      <p style={{ margin: 0, fontSize: "0.82rem", color: "var(--muted)" }}>
-        Zoom, Meet veya Teams sekmesinin yalnızca sesini (1 saat ~30 MB) ya da ekranını doğrudan kaydedin.
-      </p>
-
-      <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.84rem", cursor: "pointer" }}>
-        <input
-          type="checkbox"
-          checked={audioOnly}
-          disabled={recording}
-          onChange={(e) => setAudioOnly(e.target.checked)}
-        />
-        Sadece ses kaydet (önerilen, düşük dosya boyutu)
-      </label>
-
-      <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.84rem", cursor: "pointer" }}>
-        <input
-          type="checkbox"
-          checked={includeMic}
-          disabled={recording}
-          onChange={(e) => setIncludeMic(e.target.checked)}
-        />
-        Mikrofon sesini de ekle (kendi sesin için)
-      </label>
-
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        {!recording ? (
-          <button type="button" className="btn btn-secondary" onClick={startRecording}>
-            {audioOnly ? "Ses Kaydını Başlat" : "Ekran + Ses Kaydını Başlat"}
-          </button>
-        ) : (
-          <button type="button" className="btn" style={{ background: "var(--danger)" }} onClick={stopRecording}>
-            Kaydı Durdur ({mm}:{ss})
-          </button>
-        )}
+      <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 12.5, color: "var(--text-muted)" }}>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
+          <input
+            type="checkbox"
+            checked={audioOnly}
+            disabled={recording}
+            onChange={(e) => setAudioOnly(e.target.checked)}
+          />
+          Sadece ses (~30 MB/saat)
+        </label>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
+          <input
+            type="checkbox"
+            checked={includeMic}
+            disabled={recording}
+            onChange={(e) => setIncludeMic(e.target.checked)}
+          />
+          Mikrofonu ekle
+        </label>
       </div>
 
-      {error && <div style={{ color: "#fca5a5", fontSize: "0.82rem" }}>{error}</div>}
+      {!recording ? (
+        <button type="button" className="btn-capsule" onClick={startRecording} style={{ width: "100%" }}>
+          {audioOnly ? "Ses Kaydını Başlat" : "Ekran + Ses Kaydını Başlat"}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="btn-capsule"
+          style={{ width: "100%", background: "rgba(239, 68, 68, 0.22)", color: "#fca5a5" }}
+          onClick={stopRecording}
+        >
+          Kaydı Durdur ({mm}:{ss})
+        </button>
+      )}
+
+      {error && <div style={{ color: "#fca5a5", fontSize: 12 }}>{error}</div>}
 
       {previewUrl && (
-        <div style={{ display: "grid", gap: 8 }}>
+        <div className="td-reveal" style={{ display: "grid", gap: 8 }}>
           {recordedAudioOnly ? (
             <audio controls src={previewUrl} style={{ width: "100%" }} />
           ) : (
-            <video controls src={previewUrl} style={{ width: "100%", borderRadius: 8, maxHeight: 200 }} />
+            <video controls src={previewUrl} style={{ width: "100%", borderRadius: 10, maxHeight: 170 }} />
           )}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "0.82rem" }}>
-            <span style={{ color: "#86efac" }}>Kayıt hazır ve yükleme formuna eklendi.</span>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12 }}>
+            <span style={{ color: "#86efac" }}>✓ Kayıt hazır ve forma eklendi</span>
             <a href={previewUrl} download="toplanti-kaydi.webm" className="ts-chip">
               İndir (.webm)
             </a>
